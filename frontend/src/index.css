@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 html,
@@ -14,46 +14,56 @@ body,
 
 body {
   margin: 0;
+  /* Warm parchment with a soft brass/pine glow in the corners */
   background:
-    radial-gradient(1200px 600px at 100% -10%, rgba(99, 102, 241, 0.18), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(16, 185, 129, 0.12), transparent 55%),
-    #0b1020;
-  color: #e5e7eb;
+    radial-gradient(1100px 620px at 100% -10%, rgba(176, 132, 40, 0.12), transparent 60%),
+    radial-gradient(900px 520px at -10% 110%, rgba(47, 111, 87, 0.12), transparent 55%),
+    #f0e6cf;
+  color: #2b231b;
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle scrollbar */
+@layer base {
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+}
+
+/* Warm scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
+  background: rgba(87, 74, 58, 0.28);
   border-radius: 999px;
 }
 
 @layer components {
   .card {
-    @apply rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm;
+    @apply rounded-2xl border border-parchment-200 bg-parchment-50 shadow-glow;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
   }
   .btn-primary {
-    @apply btn bg-indigo-500 text-white hover:bg-indigo-400 shadow-glow;
+    @apply btn bg-pine-600 text-parchment-50 hover:bg-pine-700 shadow-sm;
   }
   .btn-ghost {
-    @apply btn border border-white/10 bg-white/5 text-slate-200 hover:bg-white/10;
+    @apply btn border border-parchment-200 bg-parchment-100 text-ink-700 hover:bg-parchment-200;
   }
   .btn-danger {
-    @apply btn bg-rose-500/90 text-white hover:bg-rose-500;
+    @apply btn bg-brick-500 text-white hover:bg-brick-600;
   }
   .input {
-    @apply w-full rounded-xl border border-white/10 bg-ink-800/70 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-indigo-400/70 focus:ring-2 focus:ring-indigo-500/30;
+    @apply w-full rounded-xl border border-parchment-300 bg-parchment-50 px-4 py-2.5 text-sm text-ink-900 placeholder:text-ink-500/70 outline-none focus:border-pine-600 focus:ring-2 focus:ring-pine-600/20;
   }
   .label {
-    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-400;
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-ink-500;
   }
   .chip {
     @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold;

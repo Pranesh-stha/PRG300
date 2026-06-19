@@ -36,7 +36,7 @@ export default function MyLoans() {
 
       <div className="card overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="border-b border-white/10 text-left text-xs uppercase tracking-wide text-slate-400">
+          <thead className="border-b border-parchment-200 text-left text-xs uppercase tracking-wide text-ink-500">
             <tr>
               <th className="px-5 py-3 font-semibold">Book</th>
               <th className="px-5 py-3 font-semibold">Borrowed</th>
@@ -46,24 +46,24 @@ export default function MyLoans() {
               <th className="px-5 py-3 text-right font-semibold">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-parchment-200">
             {loans.map((l) => (
-              <tr key={l.id} className="hover:bg-white/5">
+              <tr key={l.id} className="hover:bg-parchment-100">
                 <td className="px-5 py-3">
                   <div className="flex items-center gap-3">
                     <div className="h-10 w-7 overflow-hidden rounded">
                       <BookCover color={l.cover_color || 'indigo'} title={l.title || ''} />
                     </div>
                     <div>
-                      <p className="font-semibold text-white">{l.title}</p>
-                      <p className="text-xs text-slate-400">{l.author}</p>
+                      <p className="font-semibold text-ink-900">{l.title}</p>
+                      <p className="text-xs text-ink-500">{l.author}</p>
                     </div>
                   </div>
                 </td>
-                <td className="px-5 py-3 text-slate-300">{new Date(l.borrowed_at).toLocaleDateString()}</td>
-                <td className="px-5 py-3 text-slate-300">{new Date(l.due_at).toLocaleDateString()}</td>
+                <td className="px-5 py-3 text-ink-700">{new Date(l.borrowed_at).toLocaleDateString()}</td>
+                <td className="px-5 py-3 text-ink-700">{new Date(l.due_at).toLocaleDateString()}</td>
                 <td className="px-5 py-3">
-                  <span className={Number(l.fine) > 0 ? 'text-rose-300' : 'text-slate-400'}>
+                  <span className={Number(l.fine) > 0 ? 'text-brick-500' : 'text-ink-500'}>
                     ${Number(l.fine).toFixed(2)}
                   </span>
                 </td>
@@ -74,14 +74,14 @@ export default function MyLoans() {
                       Return
                     </button>
                   ) : (
-                    <span className="text-xs text-slate-500">—</span>
+                    <span className="text-xs text-ink-500">—</span>
                   )}
                 </td>
               </tr>
             ))}
             {loans.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-5 py-10 text-center text-slate-400">
+                <td colSpan={6} className="px-5 py-10 text-center text-ink-500">
                   You haven't borrowed any books yet.
                 </td>
               </tr>

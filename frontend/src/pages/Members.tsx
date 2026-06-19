@@ -60,7 +60,7 @@ export default function Members() {
 
       <div className="card overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="border-b border-white/10 text-left text-xs uppercase tracking-wide text-slate-400">
+          <thead className="border-b border-parchment-200 text-left text-xs uppercase tracking-wide text-ink-500">
             <tr>
               <th className="px-5 py-3 font-semibold">Member ID</th>
               <th className="px-5 py-3 font-semibold">Name</th>
@@ -70,14 +70,14 @@ export default function Members() {
               <th className="px-5 py-3 text-right font-semibold">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-parchment-200">
             {members.map((m) => (
-              <tr key={m.id} className="hover:bg-white/5">
-                <td className="px-5 py-3 font-mono text-xs text-slate-300">{m.member_code || '—'}</td>
-                <td className="px-5 py-3 font-semibold text-white">{m.full_name}</td>
-                <td className="px-5 py-3 text-slate-300">{m.email}</td>
+              <tr key={m.id} className="hover:bg-parchment-100">
+                <td className="px-5 py-3 font-mono text-xs text-ink-700">{m.member_code || '—'}</td>
+                <td className="px-5 py-3 font-semibold text-ink-900">{m.full_name}</td>
+                <td className="px-5 py-3 text-ink-700">{m.email}</td>
                 <td className="px-5 py-3"><StatusChip status={m.role} /></td>
-                <td className="px-5 py-3 text-slate-300">{new Date(m.created_at).toLocaleDateString()}</td>
+                <td className="px-5 py-3 text-ink-700">{new Date(m.created_at).toLocaleDateString()}</td>
                 <td className="px-5 py-3 text-right">
                   <button className="btn-danger px-3 py-1.5 text-xs" onClick={() => remove(m)}>Remove</button>
                 </td>
@@ -88,9 +88,9 @@ export default function Members() {
       </div>
 
       {showForm && (
-        <div className="fixed inset-0 z-20 grid place-items-center bg-black/60 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-20 grid place-items-center bg-ink-900/40 p-4 backdrop-blur-sm">
           <form onSubmit={create} className="card w-full max-w-md p-6">
-            <h2 className="text-lg font-bold text-white">New member</h2>
+            <h2 className="text-lg font-bold text-ink-900">New member</h2>
             <div className="mt-5 space-y-4">
               <div>
                 <label className="label">Member ID</label>

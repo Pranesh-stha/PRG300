@@ -32,26 +32,26 @@ export default function Login() {
       {/* Brand panel */}
       <div className="relative hidden lg:flex flex-col justify-between overflow-hidden p-12">
         <div className="flex items-center gap-3">
-          <div className="grid h-11 w-11 place-items-center rounded-xl bg-indigo-500/20 text-xl">📚</div>
-          <span className="text-lg font-bold text-white">LibraryOS</span>
+          <div className="grid h-11 w-11 place-items-center rounded-xl bg-pine-600/15 text-xl">📚</div>
+          <span className="text-lg font-bold text-ink-900">LibraryOS</span>
         </div>
         <div className="relative z-10 max-w-md">
-          <h1 className="text-4xl font-extrabold leading-tight text-white">
+          <h1 className="text-4xl font-extrabold leading-tight text-ink-900">
             The modern way to run your library.
           </h1>
-          <p className="mt-4 text-slate-400">
+          <p className="mt-4 text-ink-500">
             Catalog management, member tracking, lending and fines — all in one elegant workspace.
           </p>
         </div>
-        <p className="text-xs text-slate-500">© {new Date().getFullYear()} LibraryOS · Management Suite</p>
-        <div className="pointer-events-none absolute -right-24 top-1/3 h-96 w-96 rounded-full bg-indigo-600/20 blur-3xl" />
+        <p className="text-xs text-ink-500">© {new Date().getFullYear()} LibraryOS · Management Suite</p>
+        <div className="pointer-events-none absolute -right-24 top-1/3 h-96 w-96 rounded-full bg-brass-500/20 blur-3xl" />
       </div>
 
       {/* Form panel */}
       <div className="flex items-center justify-center p-6">
         <form onSubmit={submit} className="card w-full max-w-sm p-7">
-          <h2 className="text-xl font-bold text-white">Welcome back</h2>
-          <p className="mt-1 text-sm text-slate-400">Sign in to your account to continue.</p>
+          <h2 className="text-xl font-bold text-ink-900">Welcome back</h2>
+          <p className="mt-1 text-sm text-ink-500">Sign in to your account to continue.</p>
 
           <div className="mt-6 space-y-4">
             <div>
@@ -83,15 +83,15 @@ export default function Login() {
             </button>
           </div>
 
-          <p className="mt-5 text-center text-sm text-slate-400">
+          <p className="mt-5 text-center text-sm text-ink-500">
             No account?{' '}
-            <Link to="/register" className="font-semibold text-indigo-300 hover:text-indigo-200">
+            <Link to="/register" className="font-semibold text-pine-700 hover:text-pine-800">
               Create one
             </Link>
           </p>
 
-          <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-3 text-[11px] leading-relaxed text-slate-400">
-            <p className="font-semibold text-slate-300">Demo accounts</p>
+          <div className="mt-5 rounded-xl border border-parchment-200 bg-parchment-100 p-3 text-[11px] leading-relaxed text-ink-500">
+            <p className="font-semibold text-ink-700">Demo accounts</p>
             admin@library.io / Admin123 &nbsp;·&nbsp; alice@library.io / Alice123
           </div>
         </form>

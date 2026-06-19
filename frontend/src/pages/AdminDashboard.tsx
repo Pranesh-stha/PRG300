@@ -13,10 +13,10 @@ export default function AdminDashboard() {
   }, []);
 
   const cards = [
-    { label: 'Total books', value: stats?.books ?? '—', accent: 'text-indigo-300' },
-    { label: 'Members', value: stats?.members ?? '—', accent: 'text-sky-300' },
-    { label: 'Active loans', value: stats?.activeLoans ?? '—', accent: 'text-amber-300' },
-    { label: 'Fines collected', value: stats ? `$${stats.totalFines.toFixed(2)}` : '—', accent: 'text-emerald-300' },
+    { label: 'Total books', value: stats?.books ?? '—', accent: 'text-pine-700' },
+    { label: 'Members', value: stats?.members ?? '—', accent: 'text-indigo-700' },
+    { label: 'Active loans', value: stats?.activeLoans ?? '—', accent: 'text-brass-600' },
+    { label: 'Fines collected', value: stats ? `$${stats.totalFines.toFixed(2)}` : '—', accent: 'text-pine-700' },
   ];
 
   return (
@@ -26,16 +26,16 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {cards.map((c) => (
           <div key={c.label} className="card p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">{c.label}</p>
+            <p className="text-xs font-semibold uppercase tracking-wide text-ink-500">{c.label}</p>
             <p className={`mt-2 text-3xl font-extrabold ${c.accent}`}>{c.value}</p>
           </div>
         ))}
       </div>
 
-      <h2 className="mb-3 mt-8 text-lg font-bold text-white">All loan activity</h2>
+      <h2 className="mb-3 mt-8 text-lg font-bold text-ink-900">All loan activity</h2>
       <div className="card overflow-hidden">
         <table className="w-full text-sm">
-          <thead className="border-b border-white/10 text-left text-xs uppercase tracking-wide text-slate-400">
+          <thead className="border-b border-parchment-200 text-left text-xs uppercase tracking-wide text-ink-500">
             <tr>
               <th className="px-5 py-3 font-semibold">Member</th>
               <th className="px-5 py-3 font-semibold">Book</th>
@@ -45,23 +45,23 @@ export default function AdminDashboard() {
               <th className="px-5 py-3 font-semibold">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-parchment-200">
             {loans.map((l) => (
-              <tr key={l.id} className="hover:bg-white/5">
+              <tr key={l.id} className="hover:bg-parchment-100">
                 <td className="px-5 py-3">
-                  <p className="font-semibold text-white">{l.member_name}</p>
-                  <p className="text-xs text-slate-400">{l.member_code}</p>
+                  <p className="font-semibold text-ink-900">{l.member_name}</p>
+                  <p className="text-xs text-ink-500">{l.member_code}</p>
                 </td>
-                <td className="px-5 py-3 text-slate-300">{l.book_title}</td>
-                <td className="px-5 py-3 text-slate-300">{new Date(l.borrowed_at).toLocaleDateString()}</td>
-                <td className="px-5 py-3 text-slate-300">{new Date(l.due_at).toLocaleDateString()}</td>
-                <td className="px-5 py-3 text-rose-300">${Number(l.fine).toFixed(2)}</td>
+                <td className="px-5 py-3 text-ink-700">{l.book_title}</td>
+                <td className="px-5 py-3 text-ink-700">{new Date(l.borrowed_at).toLocaleDateString()}</td>
+                <td className="px-5 py-3 text-ink-700">{new Date(l.due_at).toLocaleDateString()}</td>
+                <td className="px-5 py-3 text-brick-500">${Number(l.fine).toFixed(2)}</td>
                 <td className="px-5 py-3"><StatusChip status={l.status} /></td>
               </tr>
             ))}
             {loans.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-5 py-10 text-center text-slate-400">No loan activity yet.</td>
+                <td colSpan={6} className="px-5 py-10 text-center text-ink-500">No loan activity yet.</td>
               </tr>
             )}
           </tbody>

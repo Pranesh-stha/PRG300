@@ -1,31 +1,37 @@
 import type { ReactNode } from 'react';
 
+// Each book is rendered like a cloth-bound hardback spine on a shelf.
 const colorMap: Record<string, string> = {
-  indigo: 'from-indigo-500/30 to-indigo-700/30 text-indigo-200',
-  emerald: 'from-emerald-500/30 to-emerald-700/30 text-emerald-200',
-  sky: 'from-sky-500/30 to-sky-700/30 text-sky-200',
-  amber: 'from-amber-500/30 to-amber-700/30 text-amber-200',
-  rose: 'from-rose-500/30 to-rose-700/30 text-rose-200',
-  violet: 'from-violet-500/30 to-violet-700/30 text-violet-200',
-  cyan: 'from-cyan-500/30 to-cyan-700/30 text-cyan-200',
-  orange: 'from-orange-500/30 to-orange-700/30 text-orange-200',
+  indigo: 'from-indigo-700 to-indigo-900',
+  emerald: 'from-emerald-700 to-emerald-900',
+  sky: 'from-sky-700 to-sky-900',
+  amber: 'from-amber-600 to-amber-800',
+  rose: 'from-rose-700 to-rose-900',
+  violet: 'from-violet-700 to-violet-900',
+  cyan: 'from-cyan-700 to-cyan-900',
+  orange: 'from-orange-600 to-orange-800',
 };
 
 export function BookCover({ color, title }: { color: string; title: string }) {
   const cls = colorMap[color] || colorMap.indigo;
   return (
-    <div className={`grid h-full w-full place-items-center bg-gradient-to-br ${cls} p-3 text-center`}>
-      <span className="line-clamp-4 text-xs font-bold leading-tight">{title}</span>
+    <div className={`relative grid h-full w-full place-items-center bg-gradient-to-br ${cls} p-3 text-center`}>
+      {/* spine binding line + gilt frame */}
+      <span className="pointer-events-none absolute inset-y-0 left-1 w-px bg-white/20" />
+      <span className="pointer-events-none absolute inset-2 rounded-sm border border-amber-100/25" />
+      <span className="font-display text-xs font-bold leading-tight text-amber-50 line-clamp-4 drop-shadow-sm">
+        {title}
+      </span>
     </div>
   );
 }
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: ReactNode }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-parchment-200 pb-4">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-white">{title}</h1>
-        {subtitle && <p className="mt-1 text-sm text-slate-400">{subtitle}</p>}
+        <h1 className="text-2xl font-bold tracking-tight text-ink-900">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-ink-500">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -36,17 +42,17 @@ export function Toast({ message, kind }: { message: string; kind: 'success' | 'e
   if (!message) return null;
   const cls =
     kind === 'success'
-      ? 'border-emerald-400/30 bg-emerald-500/15 text-emerald-200'
-      : 'border-rose-400/30 bg-rose-500/15 text-rose-200';
+      ? 'border-pine-600/30 bg-pine-600/10 text-pine-800'
+      : 'border-brick-500/30 bg-brick-500/10 text-brick-600';
   return <div className={`rounded-xl border px-4 py-2.5 text-sm ${cls}`}>{message}</div>;
 }
 
 export function StatusChip({ status }: { status: string }) {
   const map: Record<string, string> = {
-    borrowed: 'bg-amber-500/15 text-amber-300',
-    returned: 'bg-emerald-500/15 text-emerald-300',
-    admin: 'bg-fuchsia-500/15 text-fuchsia-300',
-    member: 'bg-sky-500/15 text-sky-300',
+    borrowed: 'bg-brass-500/15 text-brass-600',
+    returned: 'bg-pine-600/15 text-pine-700',
+    admin: 'bg-brick-500/15 text-brick-600',
+    member: 'bg-ink-700/10 text-ink-700',
   };
-  return <span className={`chip ${map[status] || 'bg-white/10 text-slate-300'}`}>{status}</span>;
+  return <span className={`chip ${map[status] || 'bg-parchment-200 text-ink-700'}`}>{status}</span>;
 }

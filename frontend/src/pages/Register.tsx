@@ -32,10 +32,10 @@ export default function Register() {
     <div className="flex min-h-screen items-center justify-center p-6">
       <form onSubmit={submit} className="card w-full max-w-md p-7">
         <div className="mb-6 flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-indigo-500/20 text-lg">📚</div>
+          <div className="grid h-10 w-10 place-items-center rounded-xl bg-pine-600/15 text-lg">📚</div>
           <div>
-            <h2 className="text-xl font-bold text-white">Create your account</h2>
-            <p className="text-sm text-slate-400">Join the library in seconds.</p>
+            <h2 className="text-xl font-bold text-ink-900">Create your account</h2>
+            <p className="text-sm text-ink-500">Join the library in seconds.</p>
           </div>
         </div>
 
@@ -66,9 +66,9 @@ export default function Register() {
           </button>
         </div>
 
-        <p className="mt-5 text-center text-sm text-slate-400">
+        <p className="mt-5 text-center text-sm text-ink-500">
           Already a member?{' '}
-          <Link to="/login" className="font-semibold text-indigo-300 hover:text-indigo-200">
+          <Link to="/login" className="font-semibold text-pine-700 hover:text-pine-800">
             Sign in
           </Link>
         </p>

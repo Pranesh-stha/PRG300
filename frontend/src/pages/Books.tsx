@@ -143,11 +143,11 @@ export default function Books() {
               <BookCover color={b.cover_color} title={b.title} />
             </div>
             <div className="flex flex-1 flex-col p-4">
-              <p className="text-sm font-bold leading-tight text-white">{b.title}</p>
-              <p className="mt-0.5 text-xs text-slate-400">{b.author}</p>
-              <div className="mt-2 flex items-center gap-2 text-[11px] text-slate-400">
-                {b.category && <span className="chip bg-white/10 text-slate-300">{b.category}</span>}
-                <span className={b.available_copies > 0 ? 'text-emerald-300' : 'text-rose-300'}>
+              <p className="text-sm font-bold leading-tight text-ink-900">{b.title}</p>
+              <p className="mt-0.5 text-xs text-ink-500">{b.author}</p>
+              <div className="mt-2 flex items-center gap-2 text-[11px] text-ink-500">
+                {b.category && <span className="chip bg-parchment-200 text-ink-700">{b.category}</span>}
+                <span className={b.available_copies > 0 ? 'text-pine-700' : 'text-brick-500'}>
                   {b.available_copies} available
                 </span>
               </div>
@@ -167,7 +167,7 @@ export default function Books() {
           </div>
         ))}
         {books.length === 0 && (
-          <p className="col-span-full rounded-xl border border-white/10 bg-white/5 p-6 text-center text-sm text-slate-400">
+          <p className="col-span-full rounded-xl border border-parchment-200 bg-parchment-100 p-6 text-center text-sm text-ink-500">
             No books match your search.
           </p>
         )}
@@ -175,9 +175,9 @@ export default function Books() {
 
       {/* Add / edit modal */}
       {showForm && (
-        <div className="fixed inset-0 z-20 grid place-items-center bg-black/60 p-4 backdrop-blur-sm">
+        <div className="fixed inset-0 z-20 grid place-items-center bg-ink-900/40 p-4 backdrop-blur-sm">
           <form onSubmit={saveBook} className="card w-full max-w-lg p-6">
-            <h2 className="text-lg font-bold text-white">{form.id ? 'Edit book' : 'Add a new book'}</h2>
+            <h2 className="text-lg font-bold text-ink-900">{form.id ? 'Edit book' : 'Add a new book'}</h2>
             <div className="mt-5 grid grid-cols-2 gap-4">
               <div className="col-span-2">
                 <label className="label">Title</label>
@@ -212,7 +212,7 @@ export default function Books() {
                       type="button"
                       key={c}
                       onClick={() => setForm({ ...form, cover_color: c })}
-                      className={`h-8 w-8 rounded-lg ${form.cover_color === c ? 'ring-2 ring-white' : 'ring-1 ring-white/10'}`}
+                      className={`h-8 w-8 rounded-lg ${form.cover_color === c ? 'ring-2 ring-ink-900' : 'ring-1 ring-parchment-300'}`}
                       style={{ background: hex }}
                       title={c}
                     />
